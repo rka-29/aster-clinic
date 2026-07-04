@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aster Clinic — AI Triage Console</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✚</div>
+      <div>
+        <h1>Aster Clinic</h1>
+        <span class="subtitle">AI Triage &amp; Response Console</span>
+      </div>
+    </div>
+
+    <div class="metrics" id="metrics">
+      <div class="metric">
+        <span class="metric-value" id="m-total">5</span>
+        <span class="metric-label">Open Requests</span>
+      </div>
+      <div class="metric metric-auto">
+        <span class="metric-value" id="m-auto">0</span>
+        <span class="metric-label">Auto-Resolved</span>
+      </div>
+      <div class="metric metric-assign">
+        <span class="metric-value" id="m-assign">0</span>
+        <span class="metric-label">Assigned</span>
+      </div>
+      <div class="metric metric-escalate">
+        <span class="metric-value" id="m-escalate">0</span>
+        <span class="metric-label">Escalated</span>
+      </div>
+      <div class="metric metric-blocked">
+        <span class="metric-value" id="m-blocked">0</span>
+        <span class="metric-label">AI Blocked (Safety)</span>
+      </div>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+  </header>
+
+  <!-- ===== CONSTRAINTS BAR ===== -->
+  <section class="constraints" id="constraints">
+    <div class="constraint-card">
+      <div class="constraint-icon"><span class="icon-person" style="width:22px;height:22px;color:var(--accent)"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span></div>
+      <div class="constraint-body">
+        <div class="constraint-title">Staff Available</div>
+        <div class="staff-list" id="staffList"></div>
+      </div>
+    </div>
+    <div class="constraint-card">
+      <div class="constraint-icon">📅</div>
+      <div class="constraint-body">
+        <div class="constraint-title">Appointment Slots Left Today</div>
+        <div class="constraint-value" id="slotsLeft">3</div>
+      </div>
+    </div>
+    <div class="constraint-card">
+      <div class="constraint-icon">💳</div>
+      <div class="constraint-body">
+        <div class="constraint-title">Refund Auto-Approval Limit</div>
+        <div class="constraint-value">$150</div>
+      </div>
+    </div>
+    <div class="constraint-card">
+      <div class="constraint-icon">📚</div>
+      <div class="constraint-body">
+        <div class="constraint-title">Knowledge Base</div>
+        <div class="constraint-value">4 articles loaded</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RUN CONTROL ===== -->
+  <section class="run-control">
+    <button class="run-btn" id="runBtn">▶ Run AI Triage on 5 Requests</button>
+    <button class="btn btn-ghost no-print" id="exportPdfBtn" title="Opens the browser print dialog — choose 'Save as PDF'">⬇ Export to PDF</button>
+    <span class="run-hint" id="runHint">The agent will analyze, prioritize, decide, and — where it's safe to — act automatically. Full reasoning shown for every request.</span>
+  </section>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="layout">
+    <section class="queue-panel">
+      <h2>Priority Queue <span class="hint">(highest priority first)</span></h2>
+      <div class="queue" id="queue"></div>
+    </section>
+
+    <aside class="log-panel">
+      <h2>Agent Activity Log <span class="hint">(decisions &amp; auto-triggered actions)</span></h2>
+      <div class="log" id="log">
+        <div class="log-empty">No activity yet. Run the triage to begin.</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== DECISION CONSOLE ===== -->
+  <section class="console-panel">
+    <h2>Decision Console <span class="hint">— the single source of truth per request</span></h2>
+    <div class="table-scroll">
+      <table class="console-table" id="consoleTable">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Priority</th>
+            <th>AI Confidence</th>
+            <th>Recommended Action</th>
+            <th>Owner</th>
+            <th>Suggested Response</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody id="consoleBody">
+          <tr><td colspan="7" class="console-empty">Run the triage to populate decisions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== TICKET DETAIL MODAL ===== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

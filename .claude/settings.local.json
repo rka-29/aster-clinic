@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"c:\\\\Users\\\\user\\\\Desktop\\\\clinic\\\\index.html\")"
+    ]
+  }
+}
